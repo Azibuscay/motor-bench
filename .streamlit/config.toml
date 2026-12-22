@@ -1,0 +1,27 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+# Colours from the Obsidian theme "Johntor Dark Blue" (user rule 2026-12-23)
+[theme]
+base = "dark"
+primaryColor = "#007dfa"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#000a14"
+textColor = "#e9eef5"
+linkColor = "#FF9600"
+borderColor = "#1C89CD"
+showWidgetBorder = true
+codeBackgroundColor = "#000000"
+codeTextColor = "#F0EB8E"
+dataframeHeaderBackgroundColor = "#004a94"
+dataframeBorderColor = "#1C89CD"
+greenColor = "#9BD22D"
+redColor = "#ff8787"
+chartCategoricalColors = ["#22A9FF", "#FF9600", "#9BD22D", "#F0EB8E", "#BD9AFF"]
+
+[theme.sidebar]
+backgroundColor = "#001428"
+secondaryBackgroundColor = "#000a14"
