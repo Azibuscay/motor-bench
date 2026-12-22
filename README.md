@@ -7,6 +7,8 @@ gives PASS or FAIL, and stores every run in Postgres.
 
 ## Try it
 
+**Live page:** https://azibuscay-motor-bench.streamlit.app (if it is asleep, press the wake-up button and wait a little)
+
 Change Kp or Ki on the left and press **Run test**. Then choose several tests under
 **Tests to compare**. On the public page your own tests are not saved.
 

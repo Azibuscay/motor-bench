@@ -5,6 +5,7 @@ the saved tests, and a visitor's own tests stay in that browser session.
 """
 import os
 
+import altair as alt
 import psycopg
 import streamlit as st
 
@@ -13,6 +14,8 @@ from store import init, save
 
 SETPOINT = 1500  # rpm
 PUBLIC = "DATABASE_URL" not in os.environ and "DATABASE_URL_READONLY" in os.environ
+COLORS = ["#22A9FF", "#9BD22D", "#F0EB8E", "#BD9AFF"]   # up to four tests
+TARGET = "#FF9600"
 MAX_OWN = 5      # own tests kept per visitor
 
 
@@ -113,10 +116,17 @@ shown = st.multiselect(
 curves = [{"ms": t, "rpm": rpm, "test": label(i)}
           for i in shown for t, rpm in curve(i)]
 if curves:
+    tests = [label(i) for i in shown]
     curves += [{"ms": t, "rpm": by_id[shown[0]][6], "test": "target"}
                for t in (0, max(c["ms"] for c in curves))]
-    st.line_chart(curves, x="ms", y="rpm", color="test",
-                  x_label="time, ms", y_label="speed, rpm")
+    st.altair_chart(alt.Chart(alt.Data(values=curves)).mark_line().encode(
+        x=alt.X("ms:Q", title="time, ms"),
+        y=alt.Y("rpm:Q", title="speed, rpm"),
+        color=alt.Color("test:N", title=None, legend=alt.Legend(orient="bottom"),
+                        scale=alt.Scale(domain=tests + ["target"],
+                                        range=COLORS[:len(tests)] + [TARGET])),
+        tooltip=["test:N", "ms:Q", alt.Tooltip("rpm:Q", format=".0f")]),
+        width="stretch")
 
 st.dataframe(
     [{"Run": str(r[0]) if r[0] > 0 else "yours", "Result": "PASS" if r[10] else "FAIL", "Version": r[3],
